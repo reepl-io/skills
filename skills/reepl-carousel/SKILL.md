@@ -32,6 +32,29 @@ You never publish or schedule a carousel from this skill. Posting is the person'
 
 If the person belongs to more than one workspace (`list_workspaces`), ask which one before you save anything.
 
+## Ready-made templates on reepl.io
+
+Reepl has 14 free sample carousels, one per kind of business, at https://reepl.io/carousel-templates. Each opens fully editable in Reepl's free carousel maker, in the browser with no login, at `https://reepl.io/free-tools/linkedin-carousel-generator?template=<slug>`:
+
+| Slug | Kind of business |
+|------|------|
+| `saas-feature-launch` | B2B software, one new feature |
+| `agency-case-study` | Marketing agency, one client result |
+| `accounting-firm-checklist` | Accountant, year-end checklist |
+| `recruiting-myth-buster` | Recruiter, a belief their buyers hold |
+| `real-estate-buyer-guide` | Real estate, what a viewing won't show |
+| `coffee-roaster-promo` | Shop or café, a first-time offer |
+| `founder-lessons` | Founder or consultant, lessons in their own voice |
+| `webinar-invite` | Events, filling a webinar |
+| `law-firm-explainer` | Law firm, one thing clients get wrong |
+| `dental-clinic-tips` | Dental or health clinic, habits and myths |
+| `fitness-studio-challenge` | Gym or studio, a beginner challenge |
+| `ecommerce-product-drop` | Online shop, a limited product drop |
+| `home-services-tips` | Plumber or other trade, warning signs |
+| `coach-course-launch` | Coach or educator, a cohort course |
+
+These are website templates with drawn pictures, not saved Reepl carousel templates: `list_carousel_templates` doesn't return them, and the MCP can't put their pictures on a draft. When the person wants a drawn, picture-led carousel quickly, point them to the closest one by its link. When they want a draft in their Reepl workspace, use its story shape (see Patterns that work) and build it with the steps below.
+
 ## Step 1: read the brief
 
 Before asking anything, call `get_workspace_context` and `get_voice_profile`. They often answer most of the brief. Then ask, in one short message, only for what you still can't sensibly choose yourself:
@@ -55,7 +78,7 @@ A carousel is a hook, a few points and a close.
 |------|------|------|------|
 | `cover` | The hook and the close | The line | One short sentence |
 | `default` | One point | The point, as a full sentence | One or two sentences of proof |
-| `stat` | One number that matters | The number, short ("19 days", "2.4x", "1 in 3") | What the number means |
+| `stat` | One number that matters | The number alone, 4 characters or fewer so it stays on one line ("19", "2.4x", "38%") | What the number means, starting with its unit ("Days to get paid, on average...") |
 | `quote` | A customer, a client or a line you always hear | The quote, no quote marks needed | Who said it: a name and a real detail |
 | `checklist` | Things to do or check | What the list is | 3 to 5 items, one per line, `body_mode: bullets` |
 | `timeline` | A real sequence: steps, an agenda, a journey | What the sequence is | Steps one per line, `body_mode: numbered` |
@@ -105,7 +128,9 @@ After the person approves:
 
 ### Pictures
 
-No MCP tool puts an image on a slide yet. If a slide needs a picture (a product, a person, the brand's recurring object), either:
+The carousels that land best are picture-led: one recurring character or object that belongs to the brand (a kettle for a kitchenware shop, a tooth for a dental clinic, a water drop for a plumber), drawn in one flat style with thick dark outlines, on every slide, doing something different each time. The words sit at the top of the slide and the picture fills the lower half, so leave the top half of each picture as plain ground.
+
+No MCP tool puts an image on a slide yet. If a slide needs a picture, either:
 
 - make it with `generate_image` (use `style: custom` with one style description reused word for word for every picture, so the set matches) and tell the person which slide each picture goes on, or
 - ask them to add their own photo in the editor.
@@ -144,5 +169,11 @@ Use these as starting shapes, then make them the brand's own.
 - **Local business:** a funny hook about the product, the proof number, why it matters, the journey (timeline), a regular's quote, a first-time offer.
 - **Personal lessons:** a confession hook, the mistake, the number, the order you'd do it in now (timeline), the line you always say (quote), one way to work with you.
 - **Event invite:** the pain as the hook, a quote from last time, what they'll learn (checklist), the result your customers get (stat), the agenda (timeline), save your seat.
+- **Professional explainer (law, finance, health):** the common mistake as the hook, how often you see it (stat), what's affected (checklist), a client's words (quote), two endings side by side, how to check it yourself (timeline), a free first consultation. Promise no outcome.
+- **Clinic tips:** a habit people get wrong as the hook, the simple rule (stat), the habits that help (checklist), one or two myths, a patient's words (quote), book a check-up. No medical promises.
+- **Studio or gym challenge:** a funny hook about getting started, how many finished last time (stat), what's included (checklist), how it builds week by week, a member's quote, the free first class.
+- **Product drop:** the sell-out as the hook, how many you're making (stat), what changed (checklist), before and after, a customer's line (quote), how the drop works (timeline), join the early list.
+- **Trades and home services:** the warning signs as the hook, the signs (checklist), how long problems go unnoticed (stat), small fix now or big bill later, a homeowner's quote, what the check covers, book an inspection.
+- **Course launch:** a reassuring hook about the skill, your track record (stat), what you'll practise (checklist), a past client's words (quote), before and after, the schedule (timeline), join the waitlist.
 
 Design rules adapted from Koladele Olaitan's Unvibe and Flyer Carousel prompts (@publikphigor, free to use, share and change), rewritten for Reepl's carousel tools.
